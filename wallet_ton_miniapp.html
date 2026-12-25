@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>wallet ton</title>
+<style>
+:root{--bg:#050914;--panel:#101b31;--line:#1b3c70;--blue:#1688ff;--text:#f4f7ff;--muted:#9baac7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#0b2550 0,#050914 45%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:18px 16px 90px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}header b{font-size:22px}header small{color:var(--muted)}
+.card{background:linear-gradient(145deg,#13284b,#0b1222);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:15px;box-shadow:0 10px 28px #0005}
+.balance-label{color:var(--muted);font-size:15px}.balance{font-size:34px;font-weight:800;margin:8px 0}.sub{color:#69adff;font-size:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+button,.action{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#152849,#0b1325);color:white;padding:18px 12px;font-size:15px;font-weight:650;min-height:84px;cursor:pointer}
+.action span{display:block;font-size:25px;color:#4ba3ff;margin-bottom:8px}
+.welcome{display:flex;align-items:center;gap:16px;min-height:115px}.walleticon{font-size:48px;color:#39a0ff;text-shadow:0 0 20px #1688ff}.welcome p{color:var(--muted);margin:7px 0 0}
+nav{position:fixed;bottom:12px;left:14px;right:14px;display:flex;justify-content:space-around;align-items:center;background:#0b1222ed;border:1px solid #1b3c70;border-radius:22px;padding:12px 5px;backdrop-filter:blur(12px)}
+nav button{min-height:0;padding:10px 8px;border:0;background:transparent;font-size:12px;color:#aab8d2}
+nav button.active{color:#48a2ff}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px}.modal .card{width:100%;max-width:380px;margin:0}.modal h3{margin-top:0}.modal input{width:100%;padding:14px;border-radius:12px;border:1px solid #294c80;background:#080e1b;color:white;margin:8px 0 14px;font-size:16px}.modal button{width:100%;min-height:0;margin:6px 0;padding:14px}.secondary{background:#10182a}.note{font-size:11px;color:#7384a4;margin-top:12px}
+</style>
+</head>
+<body>
+<header><div><b>wallet ton 💎</b><br><small>Виртуальный кошелёк</small></div><small>● онлайн</small></header>
+<section class="card">
+<div class="balance-label">Твой баланс</div>
+<div class="balance" id="balance">247.50 TON</div>
+<div class="sub">Ваш цифровой кошелёк</div>
+</section>
+<div class="actions">
+<button onclick="openModal('transfer')"><span>➤</span>Перевести<br>пользователю</button>
+<button onclick="openModal('withdraw')"><span>⇥</span>Вывести<br>TON</button>
+<button onclick="showHistory()"><span>▥</span>История<br>операций</button>
+<button onclick="location.href='https://t.me/zxcpyx'"><span>♧</span>Поддержка<br>@zxcpyx</button>
+</div>
+<section class="card welcome"><div class="walleticon">◈</div><div><b>wallet ton</b><p>Управляйте балансом и переводами в одном месте</p></div></section>
+
+<nav><button class="active">⌂<br>Главная</button><button onclick="showHistory()">▣<br>Кошелёк</button><button onclick="openModal('transfer')">◈<br>Перевод</button><button onclick="location.href='https://t.me/zxcpyx'">⚙<br>Поддержка</button></nav>
+<div class="modal" id="modal"><div class="card"><h3 id="title">Перевод TON</h3><div id="fields"></div><button onclick="submitAction()">Подтвердить</button><button class="secondary" onclick="closeModal()">Назад</button></div></div>
+<script>
+let balance=Number(localStorage.getItem('virtualTonBalance')||247.50),mode='',history=JSON.parse(localStorage.getItem('virtualTonHistory')||'[]');
+function render(){document.getElementById('balance').textContent=balance.toFixed(2)+' TON';}
+function openModal(m){mode=m;document.getElementById('modal').style.display='flex';document.getElementById('title').textContent=m==='transfer'?'Перевод виртуальных TON':'Заявка на виртуальный вывод';document.getElementById('fields').innerHTML=(m==='transfer'?'<label>Telegram ID получателя</label><input id="target" placeholder="Например, 123456789">':'<label>Комментарий к заявке</label><input id="target" placeholder="Куда вывести виртуальные TON">')+'<label>Сумма TON</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Сумма">';}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function submitAction(){let amount=Number(document.getElementById('amount').value),target=document.getElementById('target').value.trim();if(!amount||amount<=0||amount>balance){alert('Проверь сумму и баланс');return;}if(!target){alert('Заполни поле');return;}if(mode==='transfer'){alert('Переводы временно недоступны.');return;}balance-=amount;history.unshift(new Date().toLocaleString('ru-RU')+' — заявка на виртуальный вывод '+amount.toFixed(2)+' TON');localStorage.setItem('virtualTonBalance',balance);localStorage.setItem('virtualTonHistory',JSON.stringify(history));render();closeModal();alert('Запрос принят.');}
+function showHistory(){alert(history.length?history.join('\\n'):'История пока пуста');}
+render();
+</script>
+</body>
+</html>
